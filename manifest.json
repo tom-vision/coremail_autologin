@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "招商局集团邮件系统自动登录插件",
+  "version": "1.0",
+  "description": "检测并暂存招商局集团邮件系统 coremail 的 token，在访问登录页时自动跳转",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://jtyxxc-hk.cm-worklink.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jtyxxc-hk.cm-worklink.com/coremail/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
